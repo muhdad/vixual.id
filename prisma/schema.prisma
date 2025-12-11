@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// --- TABEL 1: PORTFOLIO ---
+model Portfolio {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   
+  images      String   @db.Text // <--- GANTI 'image' JADI 'images' & PAKAI @db.Text
+  description String?  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// --- TABEL 2: TEAM ---
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  role      String
+  quote     String?  
+  image     String?  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// --- TABEL 3: USER (ADMIN) ---
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String   // Password akan di-hash (dienkripsi)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vixual-yellow: #f2c045; /* Kuning Mustard */
+  --color-vixual-red: #990000; /* Merah Vixual */
+  --color-vixual-dark: #1a1a1a; /* Hitam Pekat */
+}
+
+@layer utilities {
+  /* 1. Efek Teks Outline (Garis Pinggir) */
+  .text-outline {
+    -webkit-text-stroke: 1.5px #c92c2c;
+    color: transparent;
+  }
+
+  /* 2. Animasi Fade In Up (Untuk Halaman Team/Load) */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Utility Delay */
+  .delay-100 {
+    animation-delay: 0.2s;
+  }
+}
+
+/* Definisi Gerakan Animasi */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- BASE STYLES --- */
+
+:root {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  color: #1a1a1a;
+  /* Menggunakan font stack Helvetica Neue untuk semua teks tubuh */
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  /* Menggunakan font stack Helvetica Neue untuk semua judul */
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
